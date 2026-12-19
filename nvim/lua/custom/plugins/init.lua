@@ -8,4 +8,11 @@ return {
   'folke/trouble.nvim',
   'christoomey/vim-tmux-navigator',
   'folke/zen-mode.nvim',
+  -- codefish: Stockfish-style implementation partner in nvim
+  {
+    dir = vim.fn.expand('~/Workspace/codefish'),
+    config = function()
+      require('custom.codefish').setup()
+    end,
+  },
 }
