@@ -1,14 +1,14 @@
 -- codefish — the nvim pair agent.
 --
--- Placement is intentionally left to codefish's default for now (a left
--- vsplit at `width`). We'll revisit the panel UX (float vs sidebar) after
--- trying it.
+-- The pair panel is codefish's default bottom drawer: full width x 12 lines,
+-- toggleterm-style. <leader>p toggles it (mapped in init.lua alongside the
+-- terminal's <leader>`), <leader>pa asks. `height` is the only knob here.
 local M = {}
 
 function M.setup()
   require('codefish').setup {
     keys = true,
-    width = 45,
+    height = 12,
   }
 end
 
