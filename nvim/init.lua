@@ -797,6 +797,20 @@ require('lazy').setup {
         return '%2l:%-2v'
       end
 
+      -- codefish pair status, appended to the active statusline.
+      local base_active = statusline.active
+      ---@diagnostic disable-next-line: duplicate-set-field
+      statusline.active = function()
+        local base = base_active()
+        local ok, pair = pcall(function()
+          return require('codefish').status()
+        end)
+        if not ok or type(pair) ~= 'string' or pair == '' then
+          return base
+        end
+        return base .. '  %#MiniStatuslineDevinfo# ' .. pair .. ' %*'
+      end
+
       -- ... and there is more!
       --  Check out: https://github.com/echasnovski/mini.nvim
     end,
