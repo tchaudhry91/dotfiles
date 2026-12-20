@@ -10,7 +10,7 @@ return {
   'folke/zen-mode.nvim',
   -- codefish: Stockfish-style implementation partner in nvim
   {
-    dir = vim.fn.expand('~/Workspace/codefish'),
+    'tchaudhry91/codefish',
     config = function()
       require('custom.codefish').setup()
     end,
